@@ -1,0 +1,4 @@
+资产编号,系统,内存GiB,机房区
+DEMO-01,Linux,32,A
+DEMO-02,Windows,64,B
+DEMO-03,Linux,16,C

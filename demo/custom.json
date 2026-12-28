@@ -1,0 +1,111 @@
+{
+  "version": "2",
+  "fields": [
+    "os_name",
+    "ram_gib",
+    "rack_zone"
+  ],
+  "identifiers": [
+    "asset_id"
+  ],
+  "normalize": {
+    "os_name": "casefold",
+    "ram_gib": "number",
+    "rack_zone": "upper"
+  },
+  "rules": {
+    "os_name": {
+      "ignore_case": true,
+      "allowed": [
+        "linux",
+        "windows"
+      ]
+    },
+    "ram_gib": {
+      "tolerance": 0.5,
+      "min": 1,
+      "max": 4096
+    },
+    "rack_zone": {
+      "compare": true
+    }
+  },
+  "sources": {
+    "assets": {
+      "columns": {
+        "asset_id": "资产编号",
+        "os_name": "系统",
+        "ram_gib": "内存GiB",
+        "rack_zone": "机房区"
+      },
+      "required": [
+        "asset_id",
+        "ram_gib"
+      ]
+    },
+    "bm": {
+      "columns": {
+        "asset_id": "编号",
+        "os_name": "OS",
+        "ram_gib": "RAM",
+        "rack_zone": "Zone"
+      }
+    },
+    "collected": {
+      "columns": {
+        "asset_id": "设备",
+        "os_name": "操作系统",
+        "ram_gib": "内存",
+        "rack_zone": "区域"
+      },
+      "required": [
+        "ram_gib"
+      ]
+    }
+  },
+  "report": {
+    "title": "资产核对异常",
+    "columns": {
+      "asset_id": "资产",
+      "rack_zone": "机房区",
+      "field": "字段",
+      "old_value": "基准值",
+      "new_value": "采集值",
+      "reason": "原因",
+      "status": "结论"
+    },
+    "filter": {
+      "status": [
+        "CONFLICT",
+        "MISSING",
+        "INVALID",
+        "DUPLICATE"
+      ]
+    },
+    "group_by": "status",
+    "sort_by": [
+      "asset_id",
+      "field"
+    ],
+    "accent": "#087c76",
+    "labels": {
+      "status": {
+        "CONFLICT": "冲突",
+        "MISSING": "缺失",
+        "INVALID": "无效",
+        "DUPLICATE": "重复"
+      },
+      "field": {
+        "ram_gib": "内存 (GiB)",
+        "rack_zone": "机房区",
+        "os_name": "操作系统"
+      },
+      "reason": {
+        "value_differs_from_assets": "超出容差或值不符",
+        "value_not_allowed": "不在允许值内",
+        "no_asset_match": "台账未找到该资产"
+      }
+    },
+    "note": "按资产编号关联三份清单，按结论分组。"
+  }
+}

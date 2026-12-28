@@ -1,0 +1,12 @@
+{
+  "version": "1",
+  "sources": {
+    "assets": {"sheet": "Demo", "required": ["serial_number"]},
+    "bm": {"sheet": "Demo"},
+    "collected": {
+      "header_row": 2,
+      "columns": {"asset_id": "资产编号", "serial_number": "序列号", "model": "型号"},
+      "required": ["model"]
+    }
+  }
+}

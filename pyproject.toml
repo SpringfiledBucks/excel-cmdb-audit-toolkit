@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "excel-cmdb-audit-toolkit"
+version = "0.2.0"
+requires-python = ">=3.10"
+dependencies = ['openpyxl>=3.1,<4']
+
+[project.scripts]
+cmdb-audit = "excel_cmdb_audit.cli:main"
+
+[tool.setuptools]
+packages = ["excel_cmdb_audit"]
+package-dir = { excel_cmdb_audit = "src" }

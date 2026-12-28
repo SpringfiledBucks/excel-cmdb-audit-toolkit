@@ -6,3 +6,6 @@ output/
 .env
 .env.*
 private/
+build/
+dist/
+*.egg-info/
